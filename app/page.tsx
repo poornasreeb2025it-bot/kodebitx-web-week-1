@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Badge from "@/components/Badge";
 import Button from "@/components/Button";
 import Card from "@/components/Card";
@@ -25,6 +28,8 @@ const features = [
 ];
 
 export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <main>
       <section id="home" className="home-section" aria-labelledby="home-title">
@@ -33,10 +38,25 @@ export default function Home() {
             <span className="logo-mark" aria-hidden="true">N</span>
             <span>NOVA SPACE</span>
           </a>
-          <nav aria-label="Main navigation">
-            <a href="#home">Home</a>
-            <a href="#features">Features</a>
-            <a href="#components">Components</a>
+          <button
+            aria-controls="site-navigation"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+            className={`menu-toggle${menuOpen ? " is-open" : ""}`}
+            onClick={() => setMenuOpen(!menuOpen)}
+            type="button"
+          >
+            <span />
+            <span />
+          </button>
+          <nav
+            aria-label="Main navigation"
+            className={menuOpen ? "is-open" : ""}
+            id="site-navigation"
+          >
+            <a href="#home" onClick={() => setMenuOpen(false)}>Home</a>
+            <a href="#features" onClick={() => setMenuOpen(false)}>Features</a>
+            <a href="#components" onClick={() => setMenuOpen(false)}>Components</a>
           </nav>
           <Button href="#components" variant="secondary">Explore the page <span aria-hidden="true">↗</span></Button>
         </header>
