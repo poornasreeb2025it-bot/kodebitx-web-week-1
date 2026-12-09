@@ -31,6 +31,16 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+## Screenshots
+
+Screenshots of the three main sections:
+
+![NOVA SPACE home section](./public/screenshots/home.png)
+
+![NOVA SPACE features section](./public/screenshots/features.png)
+
+![NOVA SPACE components section](./public/screenshots/components.png)
+
 ## Other commands
 
 ```bash
